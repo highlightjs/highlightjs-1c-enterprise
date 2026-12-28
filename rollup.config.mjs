@@ -21,13 +21,16 @@ export default {
       banner
     },
     {
-      // CommonJS — THE self-registering asset: the footer runs on require,
-      // so `require('highlightjs-1c-enterprise')` yields a registered grammar.
+      // CommonJS — THE self-registering asset: the footer runs on require
+      // and registers against the host's EXISTING hljs global (window.hljs
+      // in a browser, a global assignment in Node). It never loads or
+      // instantiates highlight.js itself — a second core instance would
+      // leave the grammar invisible to the app's own.
       file: `dist/1c-enterprise${ext}.cjs`,
       format: 'cjs',
       exports: 'default',
       banner,
-      footer: 'require("highlight.js").registerLanguage("1c-enterprise", module.exports);'
+      footer: 'hljs.registerLanguage("1c-enterprise", module.exports);'
     }
   ],
   plugins: MINIFY ? [terser()] : []

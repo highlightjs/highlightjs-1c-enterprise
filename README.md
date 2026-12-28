@@ -12,12 +12,13 @@ Four dist artifacts ship from one grammar source, per the
   (default export: the grammar function; you register it).
 * `dist/1c-enterprise.cjs` / `dist/1c-enterprise.min.cjs` — CommonJS,
   **self-registering**: requiring the package registers `1c-enterprise`
-  automatically.
+  against the existing `hljs` global — the same assumption the classic built
+  assets made. The footer never loads highlight.js itself.
 
 ### Node or any build system
 
 ```javascript
-// CommonJS: requiring is enough — the grammar self-registers
+// CommonJS: requiring registers the grammar against the existing hljs global
 require('highlightjs-1c-enterprise');
 
 // ESM: import and register explicitly

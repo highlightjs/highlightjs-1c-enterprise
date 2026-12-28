@@ -548,4 +548,4 @@ function _1cEnterprise(hljs) {
 }
 
 module.exports = _1cEnterprise;
-require("highlight.js").registerLanguage("1c-enterprise", module.exports);
+hljs.registerLanguage("1c-enterprise", module.exports);
