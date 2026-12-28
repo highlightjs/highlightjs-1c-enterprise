@@ -23,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/highlightjs/highlightjs-1c-enterprise.git"
+    "url": "https://github.com/highlightjs/highlightjs-1c-enterprise.git"
   },
   "license": "MIT",
   "devDependencies": {
