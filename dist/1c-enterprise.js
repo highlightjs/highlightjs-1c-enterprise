@@ -1,4 +1,4 @@
-/*! `1c-enterprise` grammar built and tested with Highlight.js 11.13.0 */
+/*! `1c-enterprise` grammar for Highlight.js */
 
 /*
 Language: 1C:Enterprise
