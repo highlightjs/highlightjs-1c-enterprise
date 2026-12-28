@@ -12,8 +12,9 @@ Four dist artifacts ship from one grammar source, per the
   (default export: the grammar function; you register it).
 * `dist/1c-enterprise.cjs` / `dist/1c-enterprise.min.cjs` — CommonJS,
   **self-registering**: requiring the package registers `1c-enterprise`
-  against the existing `hljs` global — the same assumption the classic built
-  assets made. The footer never loads highlight.js itself.
+  against the existing `hljs` global and exports nothing — the classic CDN
+  asset's contract, carried into a require()-able module. It never loads
+  highlight.js itself.
 
 ### ESM — import and register
 
@@ -43,16 +44,18 @@ the canonical v12 snippet):
 
 ### CJS — require()
 
-The CommonJS artifact self-registers on load:
+The CommonJS artifact is the classic CDN asset's contract carried into a
+require()-able module — it registers and exports nothing:
 
 ```javascript
 require('highlightjs-1c-enterprise');  // registers 1c-enterprise
 ```
 
-The footer assumes your core is already present as an `hljs` global — the
-classic load-order rule carries over: core first, grammar second (in Node,
-assign `global.hljs` before requiring). Requiring also returns the grammar
-function, so you can register it on a specific instance yourself.
+It assumes your core is already present as an `hljs` global — the classic
+load-order rule carries over: core first, grammar second (in Node, assign
+`global.hljs` before requiring). `require()` returns `{}` by design, just
+like evaluating the old script-tag asset did: the grammar is registered on
+the global, not handed back.
 
 The legacy self-registering script-tag asset (`1c-enterprise.min.js` as an
 IIFE) is no longer shipped; the browser snippet above replaces it.

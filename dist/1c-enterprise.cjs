@@ -10,7 +10,7 @@ Website: https://1c-dn.com/1c_enterprise/what_is_1c_enterprise/
 Category: enterprise
 */
 
-function _1cEnterprise(hljs) {
+function grammar(hljs) {
   // общий паттерн для определения идентификаторов
   const UNDERSCORE_IDENT_RE = '[A-Za-zА-Яа-яёЁ_][A-Za-zА-Яа-яёЁ_0-9]+';
 
@@ -547,5 +547,8 @@ function _1cEnterprise(hljs) {
   };
 }
 
-module.exports = _1cEnterprise;
-hljs.registerLanguage("1c-enterprise", module.exports);
+// Build input for the CJS pair — the CDN asset's contract in module form:
+// register against the host's existing hljs global and export nothing.
+// require() of the built asset therefore yields {} — exactly like
+// evaluating the classic script-tag asset did.
+hljs.registerLanguage("1c-enterprise", grammar);
