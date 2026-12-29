@@ -2,9 +2,26 @@
   "name": "highlightjs-1c-enterprise",
   "version": "1.0.0",
   "description": "Highlight.js syntax definition for 1C:Enterprise",
-  "main": "src/languages/1c-enterprise.js",
+  "type": "module",
+  "main": "dist/1c-enterprise.cjs",
+  "module": "dist/1c-enterprise.js",
+  "exports": {
+    ".": {
+      "import": "./dist/1c-enterprise.js",
+      "require": "./dist/1c-enterprise.cjs"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rollup -c && rollup -c --environment MINIFY:1",
+    "pretest": "npm run build",
+    "test": "mocha",
+    "test-markup": "npm test"
   },
   "repository": {
     "type": "git",
@@ -22,5 +39,13 @@
   "bugs": {
     "url": "https://github.com/highlightjs/highlightjs-1c-enterprise/issues"
   },
-  "homepage": "https://github.com/highlightjs/highlightjs-1c-enterprise"
+  "homepage": "https://github.com/highlightjs/highlightjs-1c-enterprise",
+  "devDependencies": {
+    "@rollup/plugin-terser": "^1.1.0",
+    "glob": "^11.0.0",
+    "highlight.js": "^11.11.1",
+    "mocha": "^11.2.2",
+    "rollup": "^4.0.2",
+    "should": "^13.2.3"
+  }
 }
