@@ -9,7 +9,9 @@
     ".": {
       "import": "./dist/1c-enterprise.js",
       "require": "./dist/1c-enterprise.cjs"
-    }
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
